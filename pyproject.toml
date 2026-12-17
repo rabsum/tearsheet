@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tearsheet"
+version = "0.1.0"
+description = "Turn a trades/equity CSV into performance metrics and a self-contained HTML report."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "tearsheet contributors" }]
+keywords = ["trading", "performance", "tearsheet", "csv", "report"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = []
+
+[project.optional-dependencies]
+polars = ["polars>=0.20"]
+
+[project.scripts]
+tearsheet = "tearsheet.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["tearsheet*"]
+
+[tool.setuptools.package-data]
+tearsheet = ["py.typed"]
